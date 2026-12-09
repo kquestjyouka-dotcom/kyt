@@ -1,5 +1,5 @@
 {
-  "version": "2.22.0",
-  "url": "https://github.com/kquestjyouka-dotcom/kyt/releases/download/v2.22.0/KYT_RiskAI.exe",
-  "notes": "GitHubから配布する最初の版です。現場のタブレットに対応しました（KYKと作業手順書をタブレットで見て、作業員の確認・指差し唱和・実施結果を記入）。現場で完了したKYKは管理PCが自動でPDFにします。"
+  "version": "2.22.1",
+  "url": "https://github.com/kquestjyouka-dotcom/kyt/releases/download/v2.22.1/KYT_RiskAI.exe",
+  "notes": "アプリの更新のあと、自動で起動し直すときに「Failed to load Python DLL」と出ることがある不具合を直しました（記録や設定への影響はありません）。現場のタブレットにも対応しています。"
 }
