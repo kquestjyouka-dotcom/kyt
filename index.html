@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="危険予知">
+<meta name="theme-color" content="#2E9E5B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>危険予知</title>
+<style>
+:root{--ac:#2E9E5B;--acd:#227845;--acs:#EAF6EE;--bg:#F3F5F6;--card:#fff;--bd:#D9DEE3;--tx:#1F2937;--mut:#6B7280;
+  --r4:#ffcdd2;--r3:#ffe0b2;--r2:#bbdefb;--r1:#c8e6c9;--warn:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bd);
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:12px}
+header h1{font-size:20px;margin:0;color:var(--acd);display:flex;align-items:center;gap:8px}
+.cross{width:22px;height:22px;display:inline-grid;grid-template-columns:1fr 1fr;gap:3px}
+.cross i{background:var(--ac);border-radius:2px}.cross i:nth-child(1){border-radius:2px 2px 2px 8px}
+.grow{flex:1}
+.pill{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:8px 14px;font-size:15px}
+.pill.ac{background:var(--ac);border-color:var(--acd);color:#fff;font-weight:700}
+.badge{font-size:14px;padding:5px 10px;border-radius:12px;background:#eef1f3;color:var(--mut)}
+.badge.warn{background:#fdecea;color:var(--warn);font-weight:700}
+.badge.ok{background:var(--acs);color:var(--acd)}
+main{padding:16px;max-width:1100px;margin:0 auto;padding-bottom:120px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--acd)}
+.day{font-weight:700;margin:18px 4px 8px;color:var(--mut)}
+.kyk{display:flex;align-items:center;gap:14px;cursor:pointer}
+.kyk .t{font-size:19px;font-weight:700}.kyk .s{color:var(--mut);font-size:15px;margin-top:3px}
+.st{font-size:14px;border-radius:10px;padding:5px 10px;white-space:nowrap}
+.st.none{background:#eef1f3;color:var(--mut)}.st.prog{background:#fff4d6;color:#8a5a00}.st.done{background:var(--acs);color:var(--acd);font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-weight:700;font-size:17px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--acd)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;font-size:16px}
+.meta b{color:var(--mut);font-weight:400;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-width:120px;padding:14px 16px;border-radius:12px;border:2px solid var(--bd);background:var(--card);font-size:18px;font-weight:700}
+.chip.on{border-color:var(--ac);background:var(--acs);color:var(--acd)}
+.chip.on::before{content:"✓ "}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eef1f3}
+.row:first-of-type{border-top:0}
+.row .n{width:28px;color:var(--mut);text-align:center;font-weight:700}
+.row .x{flex:1;font-size:18px}
+.yoshi{padding:12px 18px;border-radius:12px;border:2px solid var(--bd);background:var(--card);font-weight:800;font-size:17px;min-width:110px}
+.yoshi.on{background:var(--ac);border-color:var(--acd);color:#fff}
+.rk{display:inline-block;min-width:54px;text-align:center;border-radius:8px;padding:4px 8px;font-weight:800}
+.R4{background:var(--r4)}.R3{background:var(--r3)}.R2{background:var(--r2)}.R1{background:var(--r1)}
+.hz .sub{color:var(--mut);font-size:14px;margin-top:4px}
+.seg{display:flex;gap:6px}
+.seg button{width:58px;height:52px;border-radius:12px;border:2px solid var(--bd);background:var(--card);font-size:24px;font-weight:800}
+.seg button.on.o{background:var(--acs);border-color:var(--ac);color:var(--acd)}
+.seg button.on.t{background:#fff4d6;border-color:#e0a800;color:#8a5a00}
+.seg button.on.x{background:#fdecea;border-color:var(--warn);color:var(--warn)}
+.goal{font-size:24px;font-weight:800;line-height:1.5;padding:6px 2px}
+textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px}
+.big{display:block;width:100%;padding:18px;border-radius:14px;border:0;background:var(--ac);color:#fff;font-size:20px;font-weight:800}
+.big.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+table.proc{width:100%;border-collapse:collapse;font-size:16px}
+table.proc th{background:#eef1f3;text-align:left;padding:10px;border:1px solid var(--bd);font-size:15px}
+table.proc td{padding:10px;border:1px solid var(--bd);vertical-align:top;white-space:pre-wrap}
+table.proc td.no{width:40px;text-align:center;font-weight:700;color:var(--mut)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px}
+.msg{color:var(--mut);padding:30px 10px;text-align:center}
+.setup{max-width:480px;margin:60px auto}
+.setup input{width:100%;font-size:24px;padding:14px;border:2px solid var(--bd);border-radius:12px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+.err{color:var(--warn);font-weight:700;margin:10px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 20px);background:#1F2937;color:#fff;
+  padding:12px 20px;border-radius:12px;font-weight:700;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.overlay{position:fixed;inset:0;background:rgba(255,255,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:99;font-weight:700}
+.spinner{width:44px;height:44px;border:5px solid var(--acs);border-top-color:var(--ac);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.back{border:0;background:none;font-size:17px;color:var(--acd);font-weight:700;padding:6px 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="cross"><i></i><i></i><i></i><i></i></span>危険予知</h1>
+  <span class="grow"></span>
+  <span id="netst" class="badge"></span>
+  <span id="outbox" class="badge"></span>
+  <button class="pill" id="btnSync" onclick="syncAll(true)">🔄 取得</button>
+  <button class="pill" onclick="openSetup()">⚙</button>
+</header>
+<main id="app"></main>
+<div id="toast" class="toast"></div>
+<script>
+"use strict";
+const APPVER = "web-1.0";
+// タブレット中継（GAS）。合言葉が無いと何も返さない。データや合言葉はこのページに入れない。
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbyOQJmb9detIXMAWdikzV4_DJ7nNjcicgqR8f6IV0w6q3q_pe8q-VxFSIRgDarqLyINpg/exec";
+
+const SEV = {"致命傷":10,"重症":6,"軽傷":3,"軽微":1};
+const POS = {"確実である":6,"可能性が高い":4,"可能性がある":2,"ほとんどない":1};
+const FRQ = {"頻繁":4,"時々":2,"ほとんどない":1};
+function rank(p){return p>=12?"Ⅳ":p>=9?"Ⅲ":p>=6?"Ⅱ":"Ⅰ";}
+function rcls(r){return {"Ⅳ":"R4","Ⅲ":"R3","Ⅱ":"R2","Ⅰ":"R1"}[r]||"";}
+
+// ── 端末に保存するもの ──
+const LS = {key:"kyt_tab_key", data:"kyt_tab_data", ent:"kyt_tab_entries", out:"kyt_tab_outbox", dev:"kyt_tab_dev", at:"kyt_tab_fetched"};
+function lsGet(k, d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k, v){localStorage.setItem(k, JSON.stringify(v));}
+let DATA = lsGet(LS.data, null);          // {records, procedures, results, today}
+let ENT = lsGet(LS.ent, {});               // uid → 現場記入
+let OUT = lsGet(LS.out, {});               // uid → 未送信の現場記入（最新だけ）
+let DEV = localStorage.getItem(LS.dev);
+if(!DEV){DEV = "T" + Math.random().toString(36).slice(2,8); localStorage.setItem(LS.dev, DEV);}
+const KEY = () => (localStorage.getItem(LS.key) || "").trim();
+
+const S = {view:"list", uid:null, tab:"kyk"};
+const $app = document.getElementById("app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove("show"),2200);}
+function hm(ms){if(!ms)return"";const d=new Date(+ms);return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dayLabel(s){
+  const t=new Date(); const today=ymd(t); t.setDate(t.getDate()+1); const tom=ymd(t); t.setDate(t.getDate()-2); const yes=ymd(t);
+  const p=s.split("-"); const w="日月火水木金土"[new Date(+p[0],+p[1]-1,+p[2]).getDay()];
+  const base=(+p[1])+"月"+(+p[2])+"日（"+w+"）";
+  return s===today?"今日 "+base:s===tom?"明日 "+base:s===yes?"昨日 "+base:base;
+}
+
+// ── 通信 ──
+async function post(body){
+  const ctrl = new AbortController(); const to = setTimeout(()=>ctrl.abort(), 30000);
+  try{
+    const res = await fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ctrl.signal});
+    return await res.json();
+  } finally { clearTimeout(to); }
+}
+let busy=false;
+async function syncAll(manual){
+  if(busy) return; busy=true;
+  document.getElementById("btnSync").textContent="🔄 取得中…";
+  try{
+    await sendOutbox();
+    const d = await post({type:"get", key:KEY()});
+    if(!d.ok){
+      if(d.error==="key"){ openSetup("合言葉が違います。PCの設定にある合言葉を入力してください。"); return; }
+      throw new Error(d.error||"取得できませんでした");
+    }
+    DATA = {records:d.records||[], procedures:d.procedures||{}, results:d.results||{}, today:d.today};
+    // 別のタブレットの記入（こちらより新しく、こちらに未送信が無いもの）を取り込む
+    Object.keys(DATA.results).forEach(uid=>{
+      const sv = DATA.results[uid], lo = ENT[uid];
+      if(!OUT[uid] && (!lo || (+sv.saved_at||0) > (+lo.saved_at||0))) ENT[uid] = sv;
+    });
+    lsSet(LS.data, DATA); lsSet(LS.ent, ENT); localStorage.setItem(LS.at, String(Date.now()));
+    if(manual) toast("最新のKYKを取得しました");
+  }catch(e){
+    if(manual) toast(navigator.onLine ? "取得できませんでした（"+(e.message||e)+"）" : "電波がありません。保存済みのデータで使えます");
+  }finally{
+    busy=false; document.getElementById("btnSync").textContent="🔄 取得"; render();
+  }
+}
+let sending=false;
+async function sendOutbox(){
+  const items = Object.values(OUT);
+  if(!items.length || sending || !KEY()) return;
+  sending=true;
+  try{
+    const d = await post({type:"results", key:KEY(), items:items});
+    if(d.ok){
+      (d.accepted||[]).forEach(rid=>{ Object.keys(OUT).forEach(u=>{ if(OUT[u].rid===rid) delete OUT[u]; }); });
+      lsSet(LS.out, OUT);
+    }
+  }catch(e){ /* 電波なし：あとでもう一度 */ }
+  finally{ sending=false; renderStatus(); }
+}
+let sendTimer=null;
+function queueSend(){ clearTimeout(sendTimer); sendTimer=setTimeout(sendOutbox, 1500); }
+window.addEventListener("online", ()=>{ renderStatus(); sendOutbox(); });
+window.addEventListener("offline", renderStatus);
+setInterval(()=>{ if(Object.keys(OUT).length) sendOutbox(); }, 30000);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && KEY()){ sendOutbox(); if(S.view==="list") syncAll(false);} });
+
+// ── 現場記入 ──
+function entry(uid){
+  if(!ENT[uid]) ENT[uid] = {uid:uid, status:"in_progress", members_ok:{}, checks_ok:[], marks:{}, note:""};
+  return ENT[uid];
+}
+function touch(uid){
+  const e = entry(uid); e.saved_at = Date.now(); e.rid = DEV+"-"+e.saved_at; e.device = DEV;
+  OUT[uid] = JSON.parse(JSON.stringify(e));
+  lsSet(LS.ent, ENT); lsSet(LS.out, OUT); renderStatus(); queueSend();
+}
+function rec(uid){ return ((DATA&&DATA.records)||[]).find(r=>r.uid===uid); }
+function proc(r){ return r && DATA && DATA.procedures ? DATA.procedures[r.work_name+"\u0001"+r.location] : null; }
+function statusOf(uid){
+  const e=ENT[uid]; if(!e) return ["none","未記入"];
+  if(e.status==="done") return ["done","完了 "+hm(e.done_at)];
+  return ["prog","記入中"];
+}
+
+// ── 画面 ──
+function renderStatus(){
+  const n = Object.keys(OUT).length;
+  const ob = document.getElementById("outbox");
+  ob.textContent = n ? "未送信 "+n+"件" : "送信済み";
+  ob.className = "badge " + (n ? "warn" : "ok");
+  const ns = document.getElementById("netst");
+  const at = +localStorage.getItem(LS.at)||0;
+  ns.textContent = (navigator.onLine ? "" : "電波なし・") + (at ? "取得 "+hm(at) : "未取得");
+}
+function render(){
+  renderStatus();
+  if(!KEY()){ return openSetup(); }
+  if(S.view==="setup") return;              // 合言葉の画面（エラー表示）を消さない
+  if(S.view==="detail" && rec(S.uid)) return renderDetail();
+  S.view="list"; renderList();
+}
+function renderList(){
+  const recs = (DATA&&DATA.records)||[];
+  if(!recs.length){
+    $app.innerHTML = '<div class="msg">'+(DATA?"この前後1週間のKYKがありません。<br>事務所のPCでKYKを作成・保存してから「🔄 取得」を押してください。"
+      :"「🔄 取得」を押して、今日のKYKをこのタブレットに入れてください。")+'</div>';
+    return;
+  }
+  const today = ymd(new Date());
+  const days = [...new Set(recs.map(r=>r.work_date))].sort((a,b)=>{
+    const ka=a===today?0:a>today?1:2, kb=b===today?0:b>today?1:2;
+    return ka!==kb?ka-kb:(ka===1?(a<b?-1:1):(a<b?1:-1));
+  });
+  let h = '<div class="msg" style="padding:4px 0 0;text-align:left">事務所で「🔄 取得」してから現場へ。電波が無い所でも記入でき、電波が戻ると自動で送ります。</div>';
+  days.forEach(d=>{
+    h += '<div class="day">'+esc(dayLabel(d))+'</div>';
+    recs.filter(r=>r.work_date===d).forEach(r=>{
+      const [c,t] = statusOf(r.uid);
+      h += '<div class="card kyk" onclick="openKyk(\''+r.uid+'\')"><div class="grow"><div class="t">'+esc(r.work_name)+
+        (r.location?'（'+esc(r.location)+'）':'')+'</div><div class="s">担当 '+esc(r.foreman||"—")+'　作業員 '+
+        esc((r.members||[]).join("・")||"—")+'</div></div><span class="st '+c+'">'+esc(t)+'</span><span style="color:var(--mut);font-size:22px">›</span></div>';
+    });
+  });
+  $app.innerHTML = h;
+}
+function openKyk(uid){ S.view="detail"; S.uid=uid; S.tab="kyk"; window.scrollTo(0,0); render(); }
+function backToList(){ S.view="list"; window.scrollTo(0,0); render(); }
+function setTab(t){ S.tab=t; render(); }
+
+function renderDetail(){
+  const r = rec(S.uid), e = ENT[S.uid] || {members_ok:{}, checks_ok:[], marks:{}, note:""};
+  const done = e.status==="done";
+  let h = '<button class="back" onclick="backToList()">‹ 一覧へ</button>';
+  h += '<div class="card"><div style="font-size:22px;font-weight:800">'+esc(r.work_name)+(r.location?'（'+esc(r.location)+'）':'')+'</div>'+
+    '<div class="meta" style="margin-top:8px"><div><b>実施日</b>'+esc(dayLabel(r.work_date))+'</div><div><b>担当</b>'+esc(r.foreman||"—")+'</div>'+
+    '<div><b>作業責任者</b>'+esc(r.sekinin||"—")+'</div>'+(r.commander?'<div><b>指揮・合図者</b>'+esc(r.commander)+'</div>':'')+
+    (r.slinger?'<div><b>玉掛者</b>'+esc(r.slinger)+'</div>':'')+(r.company?'<div><b>会社名</b>'+esc(r.company)+'</div>':'')+'</div></div>';
+  h += '<div class="tabs"><button class="'+(S.tab==="kyk"?"on":"")+'" onclick="setTab(\'kyk\')">危険予知活動（KYK）</button>'+
+       '<button class="'+(S.tab==="proc"?"on":"")+'" onclick="setTab(\'proc\')">作業手順書</button></div>';
+  h += S.tab==="kyk" ? kykHtml(r, e, done) : procHtml(r);
+  $app.innerHTML = h;
+}
+function kykHtml(r, e, done){
+  const members = r.members||[];
+  let h = '<div class="card"><h2>① 作業員の確認 — 内容を確認した人は自分の名前をタップ</h2><div class="chips">';
+  members.forEach(m=>{ h += '<button class="chip '+((e.members_ok||{})[m]?"on":"")+'" onclick="tgMember(\''+esc(m).replace(/'/g,"&#39;")+'\')">'+esc(m)+'</button>'; });
+  if(!members.length) h += '<span style="color:var(--mut)">作業員が登録されていません</span>';
+  h += '</div></div>';
+  h += '<div class="card"><h2>② 点検・作業（指差し唱和）</h2>';
+  (r.checks||[]).forEach((c,i)=>{
+    const on = (e.checks_ok||[])[i];
+    h += '<div class="row"><span class="n">'+(i+1)+'</span><span class="x">'+esc(c)+'</span><button class="yoshi '+(on?"on":"")+'" onclick="tgCheck('+i+')">'+(on?"✓ ヨシ！":"ヨシ！")+'</button></div>';
+  });
+  h += '</div>';
+  const hz = r.hazards||[];
+  h += '<div class="card"><h2>③ 危険のポイント（1ラウンド）</h2>';
+  hz.forEach((x,i)=>{
+    const f = x.frequency||"時々";
+    const p = (SEV[x.severity]||0)+(POS[x.possibility]||0)+(FRQ[f]||0), rk = rank(p);
+    let after = "";
+    if(x.severity_after||x.possibility_after){
+      const pa=(SEV[x.severity_after||x.severity]||0)+(POS[x.possibility_after||x.possibility]||0)+(FRQ[f]||0), ra=rank(pa);
+      after = ' → 対策後 <span class="rk '+rcls(ra)+'">'+ra+'</span>';
+    }
+    h += '<div class="row hz"><span class="n">'+(i+1)+'</span><span class="x">'+esc(x.hazard)+
+      '<div class="sub">重大性 '+esc(x.severity)+'・可能性 '+esc(x.possibility)+'・頻度 '+esc(f)+'（'+p+'点）</div></span>'+
+      '<span><span class="rk '+rcls(rk)+'">'+rk+'</span>'+after+'</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h2>④ 防止対策（2ラウンド）と実施結果 — 作業が終わったら ○△× を付ける</h2>';
+  let k=0;
+  hz.forEach((x,i)=>{
+    if(!x.countermeasure) return; k++;
+    const m = (e.marks||{})[String(i)]||"";
+    h += '<div class="row"><span class="n">'+k+'</span><span class="x">'+esc(x.countermeasure)+'</span><span class="seg">'+
+      ['○','△','×'].map((s,j)=>'<button class="'+(m===s?"on ":"")+['o','t','x'][j]+'" onclick="setMark('+i+',\''+s+'\')">'+s+'</button>').join('')+'</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h2>⑤ 本日の行動目標（全員で唱和）</h2><div class="goal">'+esc(r.goal||"—")+'</div></div>';
+  h += '<div class="card"><h2>気づいたこと・ヒヤリハット（任意）</h2><textarea id="note" placeholder="例：手すりのぐらつきあり、補修を依頼" onchange="setNote(this.value)">'+esc(e.note||"")+'</textarea></div>';
+  h += done
+    ? '<div class="card" style="text-align:center"><div style="font-size:20px;font-weight:800;color:var(--acd)">✓ 作業終了（'+esc(hm(e.done_at))+'）</div><div style="color:var(--mut);margin:6px 0 12px">事務所のPCで記録（PDF）になります</div><button class="big sec" onclick="reopen()">記入をやり直す</button></div>'
+    : '<button class="big" onclick="finish()">作業を終了して記録する</button>';
+  return h;
+}
+function procHtml(r){
+  const p = proc(r);
+  if(!p || !(p.steps||[]).length) return '<div class="card msg">この作業の作業手順書がアプリにありません。<br>事務所のPCの「作業手順書」画面で作成（またはシートから取り込み）してください。</div>';
+  let h = '<div class="card"><table class="proc"><thead><tr><th></th><th>1.作業手順</th><th>2.危険性又は有害性により発生のおそれのある災害</th><th>3.リスク低減措置</th></tr></thead><tbody>';
+  let n=0;
+  p.steps.forEach(s=>{ const no = s.step ? ++n : ""; h += '<tr><td class="no">'+no+'</td><td>'+esc(s.step)+'</td><td>'+esc(s.hazard)+'</td><td>'+esc(s.measure)+'</td></tr>'; });
+  h += '</tbody></table></div>';
+  const tools = (p.tools||[]).map((t,i)=>({...t,no:i+1})).filter(t=>t.name||t.note);
+  if(tools.length){
+    h += '<div class="card"><h2>使用する工具等・計器等</h2><div class="tools">'+tools.map(t=>'<div>'+t.no+'　'+esc(t.name)+(t.note?'<span style="color:var(--mut)">（'+esc(t.note)+'）</span>':'')+'</div>').join('')+'</div></div>';
+  }
+  return h;
+}
+
+// ── 操作 ──
+function tgMember(m){ const e=entry(S.uid); e.members_ok=e.members_ok||{}; e.members_ok[m]=!e.members_ok[m]; touch(S.uid); render(); }
+function tgCheck(i){ const e=entry(S.uid); e.checks_ok=e.checks_ok||[]; e.checks_ok[i]=!e.checks_ok[i]; touch(S.uid); render(); }
+function setMark(i,s){ const e=entry(S.uid); e.marks=e.marks||{}; e.marks[String(i)] = e.marks[String(i)]===s ? "" : s; touch(S.uid); render(); }
+function setNote(v){ const e=entry(S.uid); e.note=v; touch(S.uid); }
+function finish(){
+  const r = rec(S.uid), e = entry(S.uid);
+  const note = document.getElementById("note"); if(note) e.note = note.value;
+  const lack = [];
+  const nm = (r.members||[]).filter(m=>!(e.members_ok||{})[m]);
+  if(nm.length) lack.push("確認していない作業員："+nm.join("・"));
+  const nmark = (r.hazards||[]).filter((x,i)=>x.countermeasure && !(e.marks||{})[String(i)]).length;
+  if(nmark) lack.push("実施結果が空欄の対策："+nmark+"件");
+  if(lack.length && !confirm(lack.join("\n")+"\n\nこのまま作業を終了して記録しますか？")) return;
+  e.status="done"; e.done_at=Date.now(); touch(S.uid);
+  toast(navigator.onLine ? "記録しました" : "記録しました（電波が戻ったら送ります）");
+  render(); window.scrollTo(0, document.body.scrollHeight);
+}
+function reopen(){ const e=entry(S.uid); e.status="in_progress"; touch(S.uid); render(); }
+
+// ── 合言葉 ──
+function openSetup(err){
+  S.view="setup";
+  $app.innerHTML = '<div class="card setup"><h2>はじめの設定</h2><p>事務所のPCの「設定 → 現場のタブレット」にある<b>合言葉</b>を入力してください（このタブレットで一度だけ）。</p>'+
+    '<input id="kin" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" value="'+esc(KEY())+'">'+
+    (err?'<div class="err">'+esc(err)+'</div>':'')+
+    '<p><button class="big" onclick="saveKey()">保存して取得</button></p>'+
+    (KEY()?'<p><button class="big sec" onclick="S.view=\'list\';render()">戻る</button></p>':'')+
+    '<p style="color:var(--mut);font-size:14px">版 '+APPVER+'　端末 '+esc(DEV)+'</p></div>';
+}
+function saveKey(){
+  const v = document.getElementById("kin").value.trim().toUpperCase();
+  if(!v) return;
+  localStorage.setItem(LS.key, v); S.view="list"; syncAll(true);
+}
+
+render();
+if(KEY()) syncAll(false);
+
+/* PWA：オフラインで開けるようにする＋新しい版は「更新する」を押したときだけ切り替える（Vベルトと同じ） */
+(function(){
+  if(!('serviceWorker' in navigator) || location.protocol.indexOf('http')!==0) return;
+  let updating=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){ if(updating) location.reload(); });
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    if(reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg);
+    reg.addEventListener('updatefound',function(){
+      const nw=reg.installing; if(!nw)return;
+      nw.addEventListener('statechange',function(){ if(nw.state==='installed' && navigator.serviceWorker.controller) showUpdateBar(reg); });
+    });
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) reg.update().catch(function(){}); });
+    setInterval(function(){ reg.update().catch(function(){}); }, 60*60*1000);
+  }).catch(function(){});
+  function showUpdateBar(reg){
+    if(document.getElementById('updbar'))return;
+    const bar=document.createElement('div'); bar.id='updbar';
+    bar.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:60;background:#227845;color:#fff;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:12px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;max-width:600px;margin:0 auto';
+    bar.innerHTML='<span style="flex:1">新しいバージョンがあります</span>';
+    const btn=document.createElement('button'); btn.textContent='更新する';
+    btn.style.cssText='background:#fff;color:#227845;border:0;border-radius:10px;padding:10px 18px;font-weight:800';
+    btn.onclick=function(){ updating=true; bar.remove(); const ov=document.createElement('div'); ov.className='overlay';
+      ov.innerHTML='<div class="spinner"></div><div>アプリを更新しています…</div>'; document.body.appendChild(ov);
+      if(reg.waiting) reg.waiting.postMessage('skipWaiting'); setTimeout(function(){ location.reload(); }, 6000); };
+    bar.appendChild(btn); document.body.appendChild(bar);
+  }
+})();
+</script>
+</body>
+</html>

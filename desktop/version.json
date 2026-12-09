@@ -1,0 +1,5 @@
+{
+  "version": "2.22.0",
+  "url": "https://github.com/kquestjyouka-dotcom/kyt/releases/download/v2.22.0/KYT_RiskAI.exe",
+  "notes": "GitHubから配布する最初の版です。現場のタブレットに対応しました（KYKと作業手順書をタブレットで見て、作業員の確認・指差し唱和・実施結果を記入）。現場で完了したKYKは管理PCが自動でPDFにします。"
+}

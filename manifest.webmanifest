@@ -1,0 +1,13 @@
+{
+  "name": "危険予知（KYK・作業手順書）",
+  "short_name": "危険予知",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F6",
+  "theme_color": "#2E9E5B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
